@@ -1,4 +1,3 @@
-/* ---------- Reset & base ---------- */
 * {
   box-sizing: border-box;
 }
@@ -26,7 +25,6 @@ button {
   cursor: pointer;
 }
 
-/* ---------- Layout ---------- */
 .todo-page {
   min-height: 100vh;
   display: flex;
@@ -52,7 +50,6 @@ html.dark .todo-title {
   color: #ffffff;
 }
 
-/* ---------- Controls row ---------- */
 .controls-row {
   display: flex;
   align-items: center;
@@ -100,7 +97,6 @@ html.dark .search-input {
   pointer-events: none;
 }
 
-/* ---------- Filter dropdown ---------- */
 .filter-wrap {
   position: relative;
 }
@@ -181,7 +177,6 @@ html.dark .filter-option:hover {
   color: #ffffff;
 }
 
-/* ---------- Theme toggle ---------- */
 .theme-toggle {
   display: flex;
   align-items: center;
@@ -199,7 +194,6 @@ html.dark .filter-option:hover {
   background: #5950d6;
 }
 
-/* ---------- Empty state ---------- */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -223,7 +217,6 @@ html.dark .empty-state p {
   color: #eceef5;
 }
 
-/* ---------- Note list ---------- */
 .note-list {
   list-style: none;
   margin: 0;
@@ -317,7 +310,6 @@ html.dark .note-text.completed {
   color: #ef4444;
 }
 
-/* ---------- Floating add button ---------- */
 .fab {
   position: fixed;
   bottom: 40px;
@@ -339,7 +331,6 @@ html.dark .note-text.completed {
   background: #5950d6;
 }
 
-/* ---------- Modal ---------- */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -452,7 +443,6 @@ html.dark .modal-btn.cancel:hover {
   cursor: not-allowed;
 }
 
-/* ---------- Animations ---------- */
 @keyframes pop-in {
   from {
     opacity: 0;

@@ -41,7 +41,6 @@ export default function TodoApp() {
   const filterRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // ---- load from localStorage on mount ----
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -53,7 +52,6 @@ export default function TodoApp() {
     setHydrated(true);
   }, []);
 
-  // ---- persist notes whenever they change ----
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -63,7 +61,6 @@ export default function TodoApp() {
     }
   }, [notes, hydrated]);
 
-  // ---- close filter dropdown when clicking outside ----
   useEffect(() => {
     function onClick(e: MouseEvent) {
       if (filterRef.current && !filterRef.current.contains(e.target as Node)) {
@@ -74,7 +71,6 @@ export default function TodoApp() {
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  // ---- focus input when modal opens ----
   useEffect(() => {
     if (modalOpen) {
       const t = setTimeout(() => inputRef.current?.focus(), 30);
@@ -161,7 +157,6 @@ export default function TodoApp() {
       <div className="todo-container">
         <h1 className="todo-title">TODO LIST</h1>
 
-        {/* Controls row */}
         <div className="controls-row">
           <div className="search-wrap">
             <input
@@ -174,7 +169,6 @@ export default function TodoApp() {
             <Search size={16} className="search-icon" />
           </div>
 
-          {/* Filter dropdown */}
           <div className="filter-wrap" ref={filterRef}>
             <button className="filter-button" onClick={() => setFilterOpen((v) => !v)}>
               {activeFilterLabel}
@@ -201,7 +195,6 @@ export default function TodoApp() {
             )}
           </div>
 
-          {/* Theme toggle */}
           <button
             onClick={toggleTheme}
             aria-label="Toggle color scheme"
@@ -211,13 +204,9 @@ export default function TodoApp() {
           </button>
         </div>
 
-        {/* List / Empty state */}
         {isEmptyOverall || isEmptyFiltered ? (
           <div className="empty-state animate-fade-in">
-            {/* TODO: shu yerga o'zingiz xohlagan rasm/icon qo'ying.
-                Faylni public/empty-state.png (yoki .svg) qilib joylashtiring,
-                pastdagi src shu fayl nomiga mos kelishi kerak. */}
-            <img src="/empty.png" alt="Empty" />
+           <img src="/empty.png" alt="Empty" />
             <p>{isEmptyFiltered ? "No matching notes…" : "Empty…"}</p>
           </div>
         ) : (
@@ -268,12 +257,10 @@ export default function TodoApp() {
         )}
       </div>
 
-      {/* Floating add button */}
       <button onClick={openNewModal} aria-label="Add new note" className="fab">
         <Plus size={24} />
       </button>
 
-      {/* Modal */}
       {modalOpen && (
         <div
           className="modal-overlay animate-fade-in"
